@@ -15,7 +15,7 @@ void greenLight() {
 int main() {
     char light;
 
-    printf("Enter traffic light color (R = Red, Y = Yellow, G = Green): ");
+    printf("Enter traffic light color : ");
     scanf(" %c", &light);
 
     switch (light) {
@@ -32,7 +32,7 @@ int main() {
             greenLight();
             break;
         default:
-            printf("Unknown signal! Proceed with extreme caution.\n");
+            printf("Unknown signal!\n");
     }
 
     return 0;
