@@ -5,11 +5,11 @@ int main() {
     int count = 0;
     long long sum = 0;
 
-    printf("Enter a natural number: ");
+    printf("Enter a number: ");
     scanf("%d", &n);
 
     if (n <= 0) {
-        printf("Please enter a positive integer.\n");
+        printf("Please enter a positive number.\n");
         return 1;
     }
 
@@ -27,11 +27,11 @@ int main() {
     printf("Sum of factors: %lld\n", sum);
 
     if (count == 2) {
-        printf("%d is a prime number.\n", n);
+        printf("%d is prime .\n", n);
     } else if (n == 1) {
         printf("1 is neither prime nor composite.\n");
     } else {
-        printf("%d is a composite number.\n", n);
+        printf("%d is composite .\n", n);
     }
 
     return 0;
