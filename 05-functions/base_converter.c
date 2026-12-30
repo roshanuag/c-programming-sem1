@@ -38,6 +38,49 @@ int binaryToDecimal(long long bin) {
     return dec;
 }
 
+void decimalToOctal(int n) {
+    int oct[32];
+    int i = 0;
+
+    if (n == 0) {
+        printf("0\n");
+        return;
+    }
+
+    while (n > 0) {
+        oct[i] = n % 8;
+        n /= 8;
+        i++;
+    }
+
+    for (i = i - 1; i >= 0; i--) {
+        printf("%d", oct[i]);
+    }
+    printf("\n");
+}
+
+void decimalToHex(int n) {
+    char hex[32];
+    char digits[] = "0123456789ABCDEF";
+    int i = 0;
+
+    if (n == 0) {
+        printf("0\n");
+        return;
+    }
+
+    while (n > 0) {
+        hex[i] = digits[n % 16];
+        n /= 16;
+        i++;
+    }
+
+    for (i = i - 1; i >= 0; i--) {
+        printf("%c", hex[i]);
+    }
+    printf("\n");
+}
+
 int main() {
     int num;
     long long bin;
@@ -52,6 +95,10 @@ int main() {
 
     printf("Binary: ");
     decimalToBinary(num);
+    printf("Octal: ");
+    decimalToOctal(num);
+    printf("Hexadecimal: ");
+    decimalToHex(num);
 
     printf("Enter a binary number: ");
     scanf("%lld", &bin);
