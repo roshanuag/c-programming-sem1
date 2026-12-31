@@ -82,34 +82,71 @@ void decimalToHex(int n) {
 }
 
 int main() {
-    int num;
+    int choice, num;
     long long bin;
 
-    printf("Enter a decimal number: ");
-    scanf("%d", &num);
+    while (1) {
+        printf("\n1. Decimal to Binary\n");
+        printf("2. Binary to Decimal\n");
+        printf("3. Decimal to Octal\n");
+        printf("4. Decimal to Hexadecimal\n");
+        printf("5. Exit\n");
+        printf("Enter choice: ");
+        scanf("%d", &choice);
 
-    if (num < 0) {
-        printf("Enter a non-negative integer.\n");
-        return 1;
+        if (choice == 5) {
+            break;
+        }
+
+        switch (choice) {
+            case 1:
+                printf("Enter a decimal number: ");
+                scanf("%d", &num);
+                if (num < 0) {
+                    printf("Enter a non-negative integer.\n");
+                } else {
+                    printf("Binary: ");
+                    decimalToBinary(num);
+                }
+                break;
+            case 2:
+                printf("Enter a binary number: ");
+                scanf("%lld", &bin);
+                if (bin < 0) {
+                    printf("Enter a non-negative binary number.\n");
+                } else {
+                    int result = binaryToDecimal(bin);
+                    if (result == -1) {
+                        printf("Invalid binary number.\n");
+                    } else {
+                        printf("Decimal: %d\n", result);
+                    }
+                }
+                break;
+            case 3:
+                printf("Enter a decimal number: ");
+                scanf("%d", &num);
+                if (num < 0) {
+                    printf("Enter a non-negative integer.\n");
+                } else {
+                    printf("Octal: ");
+                    decimalToOctal(num);
+                }
+                break;
+            case 4:
+                printf("Enter a decimal number: ");
+                scanf("%d", &num);
+                if (num < 0) {
+                    printf("Enter a non-negative integer.\n");
+                } else {
+                    printf("Hexadecimal: ");
+                    decimalToHex(num);
+                }
+                break;
+            default:
+                printf("Invalid choice.\n");
+        }
     }
-
-    printf("Binary: ");
-    decimalToBinary(num);
-    printf("Octal: ");
-    decimalToOctal(num);
-    printf("Hexadecimal: ");
-    decimalToHex(num);
-
-    printf("Enter a binary number: ");
-    scanf("%lld", &bin);
-
-    int result = binaryToDecimal(bin);
-    if (result == -1) {
-        printf("Invalid binary number.\n");
-        return 1;
-    }
-
-    printf("Decimal: %d\n", result);
 
     return 0;
 }
